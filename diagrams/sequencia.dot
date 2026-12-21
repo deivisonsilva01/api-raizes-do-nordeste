@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.45, bgcolor="white", label="Sequência do fluxo crítico", labelloc=t, fontsize=20, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#F7FBFE", color="#17365D", fontname="Arial", fontsize=10, margin="0.16,0.10"];
+  edge [fontname="Arial", fontsize=9, color="#536579", arrowsize=0.7];
+  A [label="Cliente / Canal", fillcolor="#EAF2F8"];
+  B [label="API / PedidoService", fillcolor="#D6EAF8"];
+  C [label="Banco / Estoque", fillcolor="#E8F8F5"];
+  D [label="PaymentMock", fillcolor="#FCF3CF"];
+  E [label="Cozinha", fillcolor="#FDEBD0"];
+  A -> B [label="POST /pedidos + canalPedido"];
+  B -> C [label="validar unidade/produtos e reservar estoque"];
+  C -> B [label="saldo disponível / pedido salvo"];
+  B -> A [label="201 AGUARDANDO_PAGAMENTO"];
+  A -> B [label="POST /pagamentos/mock"];
+  B -> D [label="enviar valor e pedido"];
+  D -> B [label="APROVADO ou RECUSADO"];
+  B -> C [label="registrar pagamento e status; se recusado, devolver estoque"];
+  B -> A [label="resposta com status atualizado"];
+  E -> B [label="PATCH status: PRONTO / ENTREGUE"];
+  B -> C [label="auditoria + pontos se consentimento"];
+  B -> A [label="pedido finalizado"];
+}

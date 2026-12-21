@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.38, ranksep=0.45, bgcolor="white", label="Arquitetura em camadas", labelloc=t, fontsize=20, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#17365D", penwidth=1.3, margin="0.2,0.13"];
+  edge [fontname="Arial", fontsize=9, color="#536579", arrowsize=0.8];
+  client [label="Canais clientes\nAPP | TOTEM | BALCÃO | PICKUP | WEB", fillcolor="#EAF2F8"];
+  api [label="API / Interface\nFastAPI • Controllers • Schemas • JWT • Swagger", fillcolor="#D6EAF8"];
+  app [label="Application / Aplicação\nCasos de uso: criar pedido • pagamento • status • estoque • fidelidade", fillcolor="#E8F8F5"];
+  domain [label="Domain / Domínio\nPedido • Usuário • Unidade • Produto • Estoque • Pagamento • Regras", fillcolor="#FCF3CF"];
+  infra [label="Infrastructure / Infraestrutura\nSQLAlchemy • SQLite • Alembic • Auditoria • Adaptador PaymentMock", fillcolor="#FDEBD0"];
+  external [label="Gateway externo simulado\nContrato de requisição e resposta (mock)", fillcolor="#F4ECF7"];
+  client -> api -> app -> domain;
+  app -> infra [dir=both, label="portas / repositórios"];
+  infra -> external [dir=both, label="integração simulada"];
+}

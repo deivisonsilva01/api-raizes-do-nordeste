@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=LR, splines=polyline, nodesep=0.42, ranksep=0.60, bgcolor="white", label="Diagrama de classes - domínio", labelloc=t, fontsize=20, fontname="Arial", pad=0.15];
+  node [shape=record, style="filled", fillcolor="#F7FBFE", color="#17365D", penwidth=1.2, fontname="Arial", fontsize=10, margin="0.10,0.08"];
+  edge [fontname="Arial", fontsize=9, color="#536579", arrowsize=0.75];
+  Usuario [label="{Usuario|id: int\lnome: str\lemail: str\lperfil: Role\lconsentimentoFidelidade: bool\l|autenticar()\lconsultarSaldo()\l}"];
+  Unidade [label="{Unidade|id: int\lnome: str\lativa: bool\l|consultarCardapio()\l}"];
+  Pedido [label="{Pedido|id: int\lcanalPedido: Canal\lstatus: Status\ltotal: Decimal\l|calcularTotal()\lconfirmarPagamento()\navancarStatus()\lcancelar()\l}"];
+  Estoque [label="{EstoqueUnidade|unidadeId: int\lprodutoId: int\lquantidade: int\l|reservar(qtd)\lrepor(qtd)\l}"];
+  Pagamento [label="{Pagamento|id: int\lstatus: StatusPagamento\lvalor: Decimal\lprovedor: str\l|solicitarMock()\lregistrarRetorno()\l}"];
+  Fidelidade [label="{MovimentacaoFidelidade|tipo: str\lpontos: int\ldescricao: str\l|creditar()\lresgatar()\l}"];
+  Auditoria [label="{Auditoria|id: int\lacao: str\lentidade: str\latorId: int\l|registrarEvento()\l}"];
+  Item [label="{ItemPedido|produto: Produto\lquantidade: int\lprecoUnitario: Decimal\l|calcularSubtotal()\l}"];
+  Produto [label="{Produto|id: int\lnome: str\lpreco: Decimal\l|estaAtivo()\l}"];
+  {rank=same; Usuario; Unidade}
+  {rank=same; Pedido; Estoque}
+  {rank=same; Pagamento; Fidelidade; Auditoria}
+  {rank=same; Item; Produto}
+  Usuario -> Pedido [label="cria"];
+  Unidade -> Pedido [label="recebe"];
+  Unidade -> Estoque [label="mantém"];
+  Produto -> Estoque [label="saldo"];
+  Pedido -> Pagamento [label="0..1"];
+  Pedido -> Item [label="1..N"];
+  Produto -> Item [label="referência"];
+  Usuario -> Fidelidade [label="possui"];
+  Usuario -> Auditoria [label="ator"];
+}

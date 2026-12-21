@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.8, bgcolor="white", label="DER - Modelo relacional", labelloc=t, fontsize=20, fontname="Arial"];
+  node [shape=record, style="filled", fillcolor="#F7FBFE", color="#17365D", penwidth=1.2, fontname="Arial", fontsize=9];
+  edge [fontname="Arial", fontsize=9, color="#536579", arrowsize=0.75];
+  Usuario [label="{USUARIOS|PK id\l nome\l email (UNIQUE)\l senha_hash\l perfil\l consentimento_fidelidade\l}"];
+  Unidade [label="{UNIDADES|PK id\l nome\l endereco\l cidade\l ativa\l}"];
+  Produto [label="{PRODUTOS|PK id\l nome\l categoria\l preco\l ativo\l}"];
+  Estoque [label="{ESTOQUES_UNIDADE|PK id\l FK unidade_id\l FK produto_id\l quantidade\l quantidade_minima\l UNIQUE (unidade,produto)\l}"];
+  Pedido [label="{PEDIDOS|PK id\l FK usuario_id\l FK unidade_id\l canal_pedido ENUM\l status\l total\l chave_idempotencia\l}"];
+  Item [label="{ITENS_PEDIDO|PK id\l FK pedido_id\l FK produto_id\l quantidade\l preco_unitario\l subtotal\l}"];
+  Pagamento [label="{PAGAMENTOS|PK id\l FK pedido_id UNIQUE\l provedor\l status\l valor\l requisicao JSON\l resposta JSON\l}"];
+  Fidelidade [label="{MOVIMENTACOES_FIDELIDADE|PK id\l FK usuario_id\l FK pedido_id NULL\l tipo\l pontos\l descricao\l}"];
+  Auditoria [label="{AUDITORIA|PK id\l FK ator_id NULL\l acao\l entidade\l entidade_id\l metadados JSON\l}"];
+  Usuario -> Pedido [label="1 : N"];
+  Unidade -> Pedido [label="1 : N"];
+  Unidade -> Estoque [label="1 : N"];
+  Produto -> Estoque [label="1 : N"];
+  Pedido -> Item [label="1 : N"];
+  Produto -> Item [label="1 : N"];
+  Pedido -> Pagamento [label="1 : 0..1"];
+  Usuario -> Fidelidade [label="1 : N"];
+  Pedido -> Fidelidade [label="1 : 0..N"];
+  Usuario -> Auditoria [label="1 : N (ator)"];
+}

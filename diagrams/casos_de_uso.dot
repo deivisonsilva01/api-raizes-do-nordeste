@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=0.85, bgcolor="white", label="Casos de uso - Rede Raízes do Nordeste", labelloc=t, fontsize=20, fontname="Arial"];
+  node [fontname="Arial", fontsize=11, color="#17365D", penwidth=1.3];
+  edge [fontname="Arial", fontsize=9, color="#536579"];
+  Cliente [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Cliente\n(App / Web / Totem)"];
+  Atendente [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Atendente\n(Balcão)"];
+  Cozinha [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Cozinha"];
+  Gerente [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Gerente /\nAdministrador"];
+  Gateway [shape=box, style="rounded,filled", fillcolor="#FCF3CF", label="Gateway de\nPagamento (Mock)"];
+  subgraph cluster_api {
+    label="Sistema Back-end - Raízes do Nordeste"; color="#D6EAF8"; style="rounded";
+    node [shape=ellipse, style="filled", fillcolor="#F7FBFE"];
+    UC1 [label="Cadastrar-se / autenticar"];
+    UC2 [label="Consultar unidades e cardápio"];
+    UC3 [label="Criar pedido\n(informar canalPedido)"];
+    UC4 [label="Solicitar pagamento mock"];
+    UC5 [label="Consultar pedidos por canal/status"];
+    UC6 [label="Acompanhar preparo e entrega"];
+    UC7 [label="Gerenciar produtos e estoque"];
+    UC8 [label="Atualizar status do pedido"];
+    UC9 [label="Consultar / resgatar fidelidade"];
+    UC10 [label="Consultar auditoria"];
+  }
+  Cliente -> UC1; Cliente -> UC2; Cliente -> UC3; Cliente -> UC4; Cliente -> UC5; Cliente -> UC6; Cliente -> UC9;
+  Atendente -> UC5; Atendente -> UC4; Atendente -> UC6;
+  Cozinha -> UC5; Cozinha -> UC8;
+  Gerente -> UC5; Gerente -> UC7; Gerente -> UC8; Gerente -> UC10;
+  UC4 -> Gateway [dir=both, label="requisição / retorno"];
+}
